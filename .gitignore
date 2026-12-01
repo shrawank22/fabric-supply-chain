@@ -1,0 +1,25 @@
+# fabricctl runtime state: contains crypto material, CA credentials and admin keys.
+.fabricctl/
+**/.fabricctl/
+
+# Profiles contain wallets with private keys; runtime files.
+.profiles/
+.run/
+wallet/
+
+# Downloaded fabricctl binary (see scripts/get-fabricctl.sh)
+bin/
+
+# Builds
+node_modules/
+ui/dist/
+*.tsbuildinfo
+
+# Secrets that must never be committed
+*_sk
+*.key
+*.pem
+*.env.local
+*.bak
+.idea/
+.vscode/

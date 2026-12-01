@@ -1,0 +1,26 @@
+name: e2e
+# Full end-to-end run against a real network (15-25 minutes). Start it by hand from the Actions tab.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: chaincode/go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # FABRICCTL_TOKEN: a token with read access to the fabricctl repository, needed while it
+      # is private (unset: public download with curl).
+      - run: scripts/get-fabricctl.sh
+        env:
+          GH_TOKEN: ${{ secrets.FABRICCTL_TOKEN }}
+      - run: tests/e2e.sh
